@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desvendando a IA — Playbook Multi-IA | Thiago (@iacomth)</title>
+  <style>
+    /* Reset e Variáveis de Design */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-main: #090d16;
+      --bg-section: #0f172a;
+      --bg-card: #131c2e;
+      --border-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --emerald-dark: #059669;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Fundo sutil com grid */
+    .bg-grid {
+      background-size: 38px 38px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    .tag-kiwify {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-light);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Botão CTA Principal com Efeito Shimmer */
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+
+    .btn-cta {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+      color: #022c22;
+      font-weight: 900;
+      font-size: 16px;
+      padding: 17px 30px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 38px rgba(16, 185, 129, 0.6);
+    }
+
+    .btn-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      animation: shimmerSweep 3.5s infinite;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 72px 0;
+      border-bottom: 1px solid var(--border-card);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.3vw, 46px);
+      font-weight: 900;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .text-highlight {
+      color: var(--emerald-light);
+    }
+
+    .hero-sub {
+      font-size: 16.5px;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+      max-width: 620px;
+    }
+
+    @media (max-width: 880px) {
+      .hero-sub {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .hero-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 880px) {
+      .hero-checks {
+        justify-content: center;
+      }
+    }
+
+    .hero-checks span strong {
+      color: var(--emerald-light);
+    }
+
+    /* Mockup 3D em CSS Puro com Flutuação Suave */
+    @keyframes floatBook {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .book-stage {
+      display: flex;
+      justify-content: center;
+      perspective: 1000px;
+      animation: floatBook 4.6s ease-in-out infinite;
+    }
+
+    .book-3d {
+      position: relative;
+      width: 272px;
+      height: 380px;
+      transform-style: preserve-3d;
+      transform: rotateY(-14deg) rotateX(4deg);
+      transition: transform 0.35s ease;
+    }
+
+    .book-stage:hover .book-3d {
+      transform: rotateY(-6deg) rotateX(2deg) scale(1.02);
+    }
+
+    .book-spine {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: -14px;
+      width: 16px;
+      background: linear-gradient(180deg, #065f46, #022c22);
+      border-radius: 4px 0 0 4px;
+      transform: rotateY(-72deg);
+      transform-origin: right center;
+    }
+
+    .book-pages {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      right: -10px;
+      width: 11px;
+      background: repeating-linear-gradient(to right, #cbd5e1 0px, #cbd5e1 1px, #94a3b8 2px, #94a3b8 3px);
+      border-radius: 0 4px 4px 0;
+      transform: rotateY(75deg);
+      transform-origin: left center;
+    }
+
+    .book-cover {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px 16px 16px 8px;
+      background: linear-gradient(155deg, #064e3b 0%, #0f172a 55%, #090d16 100%);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      box-shadow: -14px 18px 36px rgba(0, 0, 0, 0.78), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .book-top-tags {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .book-tag-left {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--emerald-light);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .book-tag-right {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #a7f3d0;
+    }
+
+    .book-title {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .book-desc {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .book-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin: 12px 0;
+    }
+
+    .book-pill {
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .book-footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .book-author-sub {
+      font-size: 10px;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .book-author-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .book-badge-60 {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--emerald-light);
+      font-weight: 900;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+
+    /* Barra de Prova Social Real */
+    .social-proof-strip {
+      background: var(--bg-section);
+      border-bottom: 1px solid var(--border-card);
+      padding: 28px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 16px 12px;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--emerald-light);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Seções Gerais */
+    .section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border-card);
+    }
+
+    .section-alt {
+      background-color: var(--bg-section);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px auto;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--emerald-light);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(24px, 3.6vw, 36px);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
+
+    /* O Problema vs. A Solução */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 780px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      border: 1px solid var(--border-card);
+    }
+
+    .compare-card.bad {
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .compare-card.good {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(165deg, rgba(6, 78, 59, 0.28) 0%, var(--bg-card) 85%);
+    }
+
+    .compare-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .compare-tag.bad {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+    }
+
+    .compare-tag.good {
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--emerald-light);
+    }
+
+    .compare-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    /* Grids de Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16, 185, 129, 0.48);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .pill-ai {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-light);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Os 3 Guias Práticos */
+    .guide-card {
+      background: linear-gradient(160deg, rgba(6, 78, 59, 0.3) 0%, var(--bg-card) 75%);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .guide-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--emerald-light);
+    }
+
+    .guide-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--emerald);
+      color: #022c22;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .guide-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .guide-card p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .guide-list {
+      list-style: none;
+      font-size: 12.5px;
+      color: #6ee7b7;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Oferta Irresistível */
+    .offer-box {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 2px solid rgba(16, 185, 129, 0.55);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (max-width: 640px) {
+      .offer-box {
+        padding: 24px 18px;
+      }
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .offer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .offer-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    .offer-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .check-icon {
+      color: var(--emerald-light);
+      font-weight: 900;
+    }
+
+    .price-card {
+      background: #080c15;
+      border: 1px solid #1e293b;
+      border-radius: 18px;
+      padding: 26px 20px;
+      text-align: center;
+    }
+
+    .price-old {
+      font-size: 14px;
+      color: #64748b;
+      text-decoration: line-through;
+      margin-top: 6px;
+    }
+
+    .price-main {
+      margin: 10px 0 4px 0;
+      color: #ffffff;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .price-currency {
+      font-size: 18px;
+      color: var(--emerald-light);
+      vertical-align: top;
+    }
+
+    .price-value {
+      font-size: 52px;
+      letter-spacing: -0.03em;
+    }
+
+    .price-cents {
+      font-size: 22px;
+      color: var(--emerald-light);
+    }
+
+    .price-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .btn-offer {
+      width: 100%;
+      font-size: 15px;
+      padding: 16px 18px;
+    }
+
+    .kiwify-trust {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #1e293b;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .guarantee-strip {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .guarantee-strip {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .seal-7d {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: var(--emerald-light);
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .guarantee-strip h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .guarantee-strip p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Sobre o Criador */
+    .creator-box {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .creator-box {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .creator-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #065f46, #10b981);
+      border: 2px solid var(--emerald-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: #022c22;
+      flex-shrink: 0;
+    }
+
+    .creator-info h3 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .creator-handle {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--emerald-light);
+      margin-bottom: 10px;
+    }
+
+    .creator-info p {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    /* FAQ Nativo (<details>/<summary>) */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    details.faq-item[open] {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      padding: 18px 20px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--emerald-light);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-body {
+      padding: 12px 20px 18px 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Rodapé */
+    .site-footer {
+      background: #060910;
+      padding: 36px 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .site-footer strong {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <header class="hero bg-grid">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="dot-pulse"></span>
+            <span>Thiago • Produtividade com IA (@iacomth)</span>
+          </div>
+
+          <h1>
+            Domine <span class="text-highlight">ChatGPT, Claude, Gemini, Grok</span> e Crie Vídeos, Ferramentas e Páginas com IA
+          </h1>
+
+          <p class="hero-sub">
+            Tenha em mãos o playbook prático com <strong>60 Mega-Prompts Universais</strong> + <strong>3 Guias Passo a Passo</strong> para criar vídeos virais no Claude, construir ferramentas sem programar e montar páginas de vendas no Gemini ligadas à Kiwify.
+          </p>
+
+          <a href="https://pay.kiwify.com.br/L2GmKVV" target="_blank" rel="noopener noreferrer" class="btn-cta kiwify-link">
+            <span>QUERO GARANTIR MEU PLAYBOOK POR R$ 19,90</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <div class="hero-checks">
+            <span><strong>✓</strong> 60 Mega-Prompts Prontos</span>
+            <span><strong>✓</strong> 3 Guias Passo a Passo</span>
+            <span><strong>✓</strong> Acesso Imediato Kiwify</span>
+            <span><strong>✓</strong> Garantia de 7 Dias</span>
+          </div>
+        </div>
+
+        <!-- Mockup 3D da Capa -->
+        <div class="book-stage">
+          <div class="book-3d">
+            <div class="book-spine"></div>
+            <div class="book-pages"></div>
+            <div class="book-cover">
+              <div>
+                <div class="book-top-tags">
+                  <span class="book-tag-left">PLAYBOOK MULTI-IA</span>
+                  <span class="book-tag-right">@iacomth</span>
+                </div>
+                <div class="book-title">
+                  DESVENDANDO A <span style="color:#34d399;">IA</span>
+                </div>
+                <p class="book-desc">
+                  O Playbook Definitivo de Prompts para ChatGPT, Claude, Gemini, Grok e IAs Virais.
+                </p>
+              </div>
+
+              <div class="book-pills">
+                <div class="book-pill"><span class="pill-dot"></span> ChatGPT</div>
+                <div class="book-pill"><span class="pill-dot"></span> Claude</div>
+                <div class="book-pill"><span class="pill-dot"></span> Gemini</div>
+                <div class="book-pill"><span class="pill-dot"></span> Grok &amp; Vídeo</div>
+              </div>
+
+              <div class="book-footer">
+                <div>
+                  <div class="book-author-sub">Produtividade com IA</div>
+                  <div class="book-author-name">Thiago (@iacomth)</div>
+                </div>
+                <div class="book-badge-60">60+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROVA SOCIAL REAL DO PERFIL -->
+  <section class="social-proof-strip" aria-label="Números do perfil Thiago Produtividade com IA">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num">5.038+</div>
+          <div class="stat-label">Seguidores no TikTok (@iacomth)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">10,6 mil+</div>
+          <div class="stat-label">Curtidas em conteúdos práticos</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">60</div>
+          <div class="stat-label">Mega-Prompts testados e estruturados</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3 Guias</div>
+          <div class="stat-label">Passo a passo de execução real</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O PROBLEMA VS. A SOLUÇÃO -->
+  <section class="section bg-grid">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Por Que a Maioria Trava na IA</span>
+        <h2>O Problema vs. A Solução</h2>
+        <p>
+          A diferença entre uma resposta genérica com cara de robô e um resultado pronto para usar está na estrutura do comando e na escolha da IA certa.
+        </p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card bad">
+          <span class="compare-tag bad">JEITO COMUM (FRACO)</span>
+          <h3>Prompts Rasos e Respostas Genéricas</h3>
+          <ul class="compare-list">
+            <li>✕ Pedir "crie um roteiro" ou "escreva um texto de vendas" em uma linha sem contexto.</li>
+            <li>✕ Usar apenas o ChatGPT para tudo, ignorando pontos fortes do Claude, Gemini e Grok.</li>
+            <li>✕ Receber textos cheios de clichês artificiais que ninguém lê ou compra.</li>
+            <li>✕ Travar na hora de transformar ideias em vídeos, ferramentas ou páginas reais.</li>
+          </ul>
+        </div>
+
+        <div class="compare-card good">
+          <span class="compare-tag good">MÉTODO DO PLAYBOOK (ESTRUTURADO)</span>
+          <h3>Engenharia de Prompt Multi-IA + Fluxos Reais</h3>
+          <ul class="compare-list">
+            <li>✓ Comandos completos com Persona, Contexto, Cadeia de Raciocínio e Formato de Saída.</li>
+            <li>✓ Direcionamento exato de qual IA usar em cada tarefa (escrita, pesquisa, vídeo ou código).</li>
+            <li>✓ Protocolo Anti-Robô para humanizar qualquer texto em segundos.</li>
+            <li>✓ 3 Guias Passo a Passo para produzir vídeos, criar ferramentas e publicar páginas na Kiwify.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPA DAS IAS VIRAIS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Ecossistema Multi-IA</span>
+        <h2>Mapa das IAs Virais: Qual Usar em Cada Missão</h2>
+        <p>
+          Aprenda a combinar as principais inteligências artificiais do mercado para produzir mais rápido e com qualidade superior.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-top">
+            <span class="pill-ai">CLAUDE</span>
+            <span class="card-meta">Escrita &amp; Artifacts</span>
+          </div>
+          <h3>Escrita Natural &amp; Direção de Vídeo</h3>
+          <p>O melhor modelo para copywriting humanizado, roteiros de retenção, leitura de PDFs longos e criação de ferramentas ao vivo.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="pill-ai">CHATGPT</span>
+            <span class="card-meta">Lógica &amp; Estrutura</span>
+          </div>
+          <h3>Estratégia &amp; Fluxos Comerciais</h3>
+          <p>Ideal para organizar funis de vendas, fluxos de atendimento no WhatsApp, análise de dados e planejamento passo a passo.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="pill-ai">GEMINI</span>
+            <span class="card-meta">Contexto &amp; Páginas</span>
+          </div>
+          <h3>Criação Web &amp; Multimodal</h3>
+          <p>Excelente para gerar páginas de vendas completas, resumir vídeos longos e trabalhar integrado ao ecossistema Google.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="pill-ai">GROK</span>
+            <span class="card-meta">Tempo Real &amp; Viral</span>
+          </div>
+          <h3>Radar de Tendências e Ganchos</h3>
+          <p>Conectado às conversas em tempo real do X para identificar assuntos em alta e gerar ganchos contraintuitivos.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="pill-ai">PERPLEXITY</span>
+            <span class="card-meta">Pesquisa &amp; Fontes</span>
+          </div>
+          <h3>Buscador com Fontes Verificadas</h3>
+          <p>Entrega estatísticas atuais com links citados para pesquisas de mercado, benchmarking e validação de dados.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="pill-ai">VÍDEO &amp; IMAGEM</span>
+            <span class="card-meta">Kling • Sora • CapCut</span>
+          </div>
+          <h3>Produção Visual &amp; Canais Dark</h3>
+          <p>Combine prompts cinematográficos com geradores de cenas e narração realista para produzir vídeos de alta retenção.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OS 3 GUIAS PRÁTICOS PASSO A PASSO -->
+  <section class="section bg-grid">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Execução Na Prática</span>
+        <h2>3 Guias Práticos Passo a Passo</h2>
+        <p>
+          Além dos prompts prontos, você aprende o fluxo operacional completo para criar, editar e publicar ativos digitais.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="guide-card">
+          <div>
+            <span class="guide-badge">GUIA 01 • VÍDEO VIRAL</span>
+            <h3>Vídeos Virais com Claude + CapCut</h3>
+            <p>Aprenda a roteirizar segundo a segundo, gerar prompts de cenas (B-rolls), narrar e usar o Claude como Diretor de Edição para cortes e zooms.</p>
+          </div>
+          <ul class="guide-list">
+            <li>✓ Estrutura Gancho 0-3s, Tensão e Entrega</li>
+            <li>✓ Prompts visuais para Kling e Midjourney</li>
+            <li>✓ Mapa de cortes e legenda dinâmica no CapCut</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <div>
+            <span class="guide-badge">GUIA 02 • VIBE CODING</span>
+            <h3>Apps e Calculadoras sem Programar</h3>
+            <p>Use o Claude Artifacts e o ChatGPT Canvas para criar calculadoras interativas, quizzes de diagnóstico e painéis apenas conversando em português.</p>
+          </div>
+          <ul class="guide-list">
+            <li>✓ Calculadoras de preço e simuladores</li>
+            <li>✓ Quizzes interativos para captar leads</li>
+            <li>✓ Ajustes visuais por conversa natural</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <div>
+            <span class="guide-badge">GUIA 03 • GEMINI + KIWIFY</span>
+            <h3>Página de Vendas no Gemini + Kiwify</h3>
+            <p>Descubra o passo a passo exato para gerar sua página de vendas responsiva no Gemini e vincular todos os botões ao checkout da Kiwify.</p>
+          </div>
+          <ul class="guide-list">
+            <li>✓ Estrutura completa de alta conversão</li>
+            <li>✓ Conexão direta com seu link Kiwify</li>
+            <li>✓ Revisão mobile pronta para publicar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AS 12 CATEGORIAS DOS 60 MEGA-PROMPTS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Biblioteca Completa</span>
+        <h2>60 Mega-Prompts em 12 Categorias Estratégicas</h2>
+        <p>
+          Cada prompt vem com variáveis destacadas, formato de saída definido e indicação das melhores IAs para executar.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill-ai">CAT. 01 • MP 01–05</span>
+          <h3 style="margin-top:10px;">Vídeos Virais &amp; Storytelling</h3>
+          <p>Roteiros de retenção para Reels/TikTok, decupagem de edição, roteiros de YouTube e canais dark.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill-ai">CAT. 02 • MP 06–10</span>
+          <h3 style="margin-top:10px;">Prompts Visuais &amp; Thumbnails</h3>
+          <p>Direção fotográfica, movimento de câmera para vídeos em IA, thumbnails de alto CTR e mockups.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill-ai">CAT. 03 • MP 11–15</span>
+          <h3 style="margin-top:10px;">Vibe Coding &amp; Automação</h3>
+          <p>Calculadoras interativas, quizzes, páginas de vendas no Gemini e automação no Google Sheets.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill-ai">CAT. 04 • MP 16–20</span>
+          <h3 style="margin-top:10px;">Funis &amp; Copy Humanizado</h3>
+          <p>Funil completo de infoproduto, copy de página de vendas, empilhamento de oferta e auditoria.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill-ai">CAT. 05 • MP 21–25</span>
+          <h3 style="margin-top:10px;">Radar Viral &amp; X/Threads</h3>
+          <p>Tendências em tempo real, ganchos contraintuitivos, threads virais e pesquisa com fontes reais.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill-ai">CAT. 06 • MP 26–30</span>
+          <h3 style="margin-top:10px;">Conteúdo Orgânico &amp; Carrosséis</h3>
+          <p>Produção em lote via planilha, carrosséis magnéticos, Stories de venda e calendário editorial.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill-ai">CAT. 07 • MP 31–35</span>
+          <h3 style="margin-top:10px;">Prospecção &amp; Fechamento</h3>
+          <p>Cadência B2B, vendas consultivas SPIN, matriz de objeções e recuperação de vendas.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill-ai">CAT. 08 • MP 36–40</span>
+          <h3 style="margin-top:10px;">WhatsApp &amp; Instagram DM</h3>
+          <p>Fluxos de atendimento comercial, automação por palavra-chave no Direct, FAQ e onboarding.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill-ai">CAT. 09 • MP 41–45</span>
+          <h3 style="margin-top:10px;">Diagnóstico &amp; Análise de Dados</h3>
+          <p>Consultoria interativa de negócios, análise de planilhas, concorrentes e validação de MVP.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill-ai">CAT. 10 • MP 46–50</span>
+          <h3 style="margin-top:10px;">Produtividade &amp; Processos</h3>
+          <p>Criação de POPs, resumo executivo de reuniões longas, sistema Notion e análise de contratos.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill-ai">CAT. 11 • MP 51–55</span>
+          <h3 style="margin-top:10px;">Estudos Acelerados &amp; Idiomas</h3>
+          <p>Planos Ultralearning, Técnica Feynman, simulados com gabarito e conversação em idiomas.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill-ai">CAT. 12 • MP 56–60</span>
+          <h3 style="margin-top:10px;">Carreira, Finanças &amp; Metas</h3>
+          <p>Currículo otimizado para ATS, treino de entrevista STAR, orçamento 50-30-20 e OKRs anuais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA IRRESISTÍVEL -->
+  <section id="oferta" class="section bg-grid">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Acesso Imediato • Pagamento Único</span>
+        <h2>Leve o Playbook Completo Hoje</h2>
+      </div>
+
+      <div class="offer-box">
+        <div class="offer-grid">
+          <div>
+            <span class="tag-kiwify">PLAYBOOK MULTI-IA • THIAGO (@IACOMTH)</span>
+            <h3 style="font-size:24px;font-weight:900;color:#ffffff;margin-top:12px;">
+              Desvendando a IA — Edição Completa
+            </h3>
+            <ul class="offer-list">
+              <li><span class="check-icon">✓</span><span><strong>60 Mega-Prompts Universais</strong> organizados em 12 categorias com sumário clicável.</span></li>
+              <li><span class="check-icon">✓</span><span><strong>Guia Prático 01:</strong> Como criar, roteirizar, narrar e editar vídeos virais com Claude + CapCut.</span></li>
+              <li><span class="check-icon">✓</span><span><strong>Guia Prático 02:</strong> Vibe Coding — crie calculadoras, quizzes e apps simples sem programar.</span></li>
+              <li><span class="check-icon">✓</span><span><strong>Guia Prático 03:</strong> Como criar páginas de vendas no Gemini e vincular na Kiwify.</span></li>
+              <li><span class="check-icon">✓</span><span><strong>Mapa das IAs Virais + Protocolo Anti-Robô</strong> para humanizar respostas.</span></li>
+            </ul>
+          </div>
+
+          <div class="price-card">
+            <div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Condição Especial</div>
+            <div class="price-old">De R$ 67,00 por apenas</div>
+            <div class="price-main">
+              <span class="price-currency">R$</span>
+              <span class="price-value">19</span><span class="price-cents">,90</span>
+            </div>
+            <div class="price-note">Pagamento único à vista no Pix ou cartão</div>
+
+            <a href="https://pay.kiwify.com.br/L2GmKVV" target="_blank" rel="noopener noreferrer" class="btn-cta btn-offer kiwify-link">
+              <span>COMPRAR AGORA NA KIWIFY</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <div class="kiwify-trust">
+              🔒 Compra 100% segura processada pela <strong>Kiwify</strong><br>
+              Entrega automática no seu e-mail logo após a aprovação
+            </div>
+          </div>
+        </div>
+
+        <div class="guarantee-strip">
+          <div class="seal-7d">7D</div>
+          <div>
+            <h4>Garantia Incondicional de 7 Dias</h4>
+            <p>
+              Você tem 7 dias completos para testar todos os 60 Mega-Prompts e os 3 Guias Passo a Passo. Se por qualquer motivo achar que o material não ajudou você, basta solicitar o reembolso direto pela Kiwify e devolvemos 100% do valor pago.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE O CRIADOR -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Quem Criou Este Material</span>
+        <h2>Sobre o Criador</h2>
+      </div>
+
+      <div class="creator-box">
+        <div class="creator-avatar" aria-hidden="true">TH</div>
+        <div class="creator-info">
+          <h3>Thiago • Produtividade com IA</h3>
+          <div class="creator-handle">@iacomth no TikTok (+5.038 seguidores e +10,6 mil curtidas)</div>
+          <p>
+            Criador de conteúdo focado em ferramentas, automação e dicas práticas de Inteligência Artificial. Todos os dias compartilho no perfil <strong>@iacomth</strong> como aplicar ChatGPT, Claude, Gemini e Grok para economizar horas de trabalho, automatizar atendimentos e produzir conteúdo de alta performance sem complicação técnica.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ NATIVO (<details>/<summary>) -->
+  <section class="section bg-grid">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Tire Suas Dúvidas</span>
+        <h2>Perguntas Frequentes (FAQ)</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Como recebo o acesso imediato pela Kiwify após a compra?</summary>
+          <div class="faq-body">
+            Assim que o pagamento for confirmado (via Pix ou Cartão de Crédito a liberação é imediata), a própria Kiwify envia automaticamente um e-mail com o seu link exclusivo para acessar e baixar o playbook completo.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Os prompts funcionam nas versões gratuitas das IAs?</summary>
+          <div class="faq-body">
+            Sim! Todos os 60 Mega-Prompts foram testados e estruturados para funcionar perfeitamente nas versões gratuitas do ChatGPT, Claude, Gemini, Grok e Perplexity, sem exigir assinaturas pagas.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Sou totalmente iniciante em Inteligência Artificial. Esse guia serve para mim?</summary>
+          <div class="faq-body">
+            Com certeza. Os primeiros capítulos explicam de forma simples como cada IA funciona e como preencher as variáveis destacadas nos prompts. Basta copiar, preencher seus dados e colar.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Como funciona a garantia de 7 dias?</summary>
+          <div class="faq-body">
+            Você tem 7 dias corridos a partir da compra para explorar todo o conteúdo. Se não ficar satisfeito por qualquer razão, pode pedir o reembolso diretamente na plataforma da Kiwify sem burocracia.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Terei direito às futuras atualizações do playbook?</summary>
+          <div class="faq-body">
+            Sim! Sempre que novos comandos ou guias práticos forem adicionados a esta edição, você poderá baixar a versão atualizada diretamente pelo seu acesso na Kiwify sem pagar nada a mais.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Thiago • Produtividade com IA (@iacomth)</strong></p>
+      <p style="margin-top:6px;">Desvendando a IA: O Playbook Definitivo de Prompts para ChatGPT, Claude, Gemini, Grok e IAs Virais.</p>
+      <p style="margin-top:10px;font-size:11.5px;">Todos os direitos reservados. Checkout seguro processado pela Kiwify.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
